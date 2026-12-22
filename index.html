@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R Mouse Pro</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080810;
+    color: #fff;
+    padding: 16px;
+}
+
+.header {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00e5ff, #2979ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #777;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.card {
+    background: #12121c;
+    border-radius: 18px;
+    padding: 22px;
+    margin: 16px 0;
+    border: 1px solid #202030;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+    color: #00e5ff;
+}
+
+.row {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #2979ff;
+    height: 6px;
+}
+
+.value {
+    float: right;
+    color: #00e5ff;
+    font-weight: bold;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #00e5ff, #2979ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-premium {
+    background: linear-gradient(90deg, #ffd700, #ff9100);
+    color: #111;
+}
+
+.premium-box {
+    background: linear-gradient(135deg, #2b2310, #181408);
+    border: 1px solid #ffd70044;
+}
+
+.lock {
+    text-align: center;
+    padding: 16px;
+    color: #ffd700;
+}
+
+.grid-sensi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.sensi-famoso {
+    background: #1a1a28;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    color: #444;
+    font-size: 12px;
+    margin-top: 24px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">R MOUSE PRO</div>
+    <div class="subtitle">Mapeador Pro • Sensi X/Y</div>
+</div>
+
+<div class="card">
+    <h2>🎯 Sensibilidade</h2>
+    <div class="row">
+        <label>Sensi X <span class="value" id="xVal">92</span></label>
+        <input type="range" min="0" max="200" value="92" id="sensiX">
+    </div>
+    <div class="row">
+        <label>Sensi Y <span class="value" id="yVal">88</span></label>
+        <input type="range" min="0" max="200" value="88" id="sensiY">
+    </div>
+    <button class="btn" onclick="salvarSensi()">💾 Salvar Config</button>
+</div>
+
+<div class="card premium-box">
+    <h2>👑 Premium</h2>
+    <div class="lock">
+        <p>🔒 Sensi Premium Bloqueada</p>
+        <p style="font-size:13px; margin:10px 0;">Sensi dos famosos + ajustes avançados</p>
+        <button class="btn btn-premium" onclick="liberarPremium()">LIBERAR PREMIUM</button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🖱️ Mapeamento</h2>
+    <p style="color:#aaa; font-size:14px;">Perfil ativo: Free Fire</p>
+    <div class="grid-sensi">
+        <div class="sensi-famoso">
+            <strong>Zangado</strong><br>
+            <small>X: 96 • Y: 91</small>
+        </div>
+        <div class="sensi-famoso">
+            <strong>Weza</strong><br>
+            <small>X: 89 • Y: 85</small>
+        </div>
+    </div>
+    <button class="btn" style="margin-top:14px;">Abrir Mapeador</button>
+</div>
+
+<div class="footer">
+    R Mouse Pro © 2026
+</div>
+
+<script>
+const x = document.getElementById('sensiX');
+const y = document.getElementById('sensiY');
+const xVal = document.getElementById('xVal');
+const yVal = document.getElementById('yVal');
+
+x.oninput = () => xVal.innerText = x.value;
+y.oninput = () => yVal.innerText = y.value;
+
+function salvarSensi() {
+    localStorage.setItem('rmouseX', x.value);
+    localStorage.setItem('rmouseY', y.value);
+    alert('✅ Salvo! X: ' + x.value + ' | Y: ' + y.value);
+}
+
+function liberarPremium() {
+    alert('👑 Premium liberado! Depois você coloca sua chave aqui!');
+}
+
+window.onload = () => {
+    if(localStorage.getItem('rmouseX')) {
+        x.value = localStorage.getItem('rmouseX');
+        xVal.innerText = x.value;
+    }
+    if(localStorage.getItem('rmouseY')) {
+        y.value = localStorage.getItem('rmouseY');
+        yVal.innerText = y.value;
+    }
+}
+</script>
+
+</body>
+</html>
